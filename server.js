@@ -18,6 +18,7 @@ mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('✅ MongoDB se connect ho gaya!'))
   .catch((err) => console.log('❌ MongoDB error:', err));
 
+// --- SAARE ROUTES ---
 app.use('/api/auth',         require('./routes/auth'));
 app.use('/api/settings',     require('./routes/settings'));
 app.use('/api/products',     require('./routes/products'));
@@ -28,6 +29,9 @@ app.use('/api/billing',      require('./routes/billing'));
 app.use('/api/stock',        require('./routes/stock'));
 app.use('/api/visitors',     require('./routes/visitors'));
 app.use('/api/testimonials', require('./routes/testimonials'));
+
+// ✅ BAS YE EK LINE NAYI JODI HAI (Photos upload karne ke liye)
+app.use('/api/projects',     require('./routes/projects')); 
 
 app.get('/', (req, res) => {
   res.json({ message: '✅ Server chal raha hai!' });
